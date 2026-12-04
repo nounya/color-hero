@@ -552,7 +552,7 @@ function make3D(){
   if(clips.happy)[clips.happy,clips.wow].forEach(a=>{if(a&&a!==clips.win){a.setLoop(T.LoopOnce);a.clampWhenFinished=true}});
   if(!clips.idle&&A.length===1&&!clips.walk&&!clips.happy&&!clips.oops)clips.idle=mixer.clipAction(A[0]);
   /* Meshy-style export = one animation per file. Optional, same rig as hero.glb: hero-idle.glb, hero-walk.glb, hero-happy.glb, hero-oops.glb */
-  if(!window.HERO_B64)['idle','walk','happy','oops'].forEach(k=>{try{new T.GLTFLoader().load('hero-'+k+'.glb',x=>{try{if(x.animations&&x.animations[0])clips[k]=mixer.clipAction(x.animations[0])}catch(e){}},undefined,()=>{})}catch(e){}})}
+  if(!window.HERO_B64&&!A.length)['idle','walk','happy','oops'].forEach(k=>{try{/* only for a model that came without clips of its own */new T.GLTFLoader().load('hero-'+k+'.glb',x=>{try{if(x.animations&&x.animations[0])clips[k]=mixer.clipAction(x.animations[0])}catch(e){}},undefined,()=>{})}catch(e){}})}
  if(T.GLTFLoader)try{const L=new T.GLTFLoader(),ok=g=>{try{useModel(g)}catch(e){console.error(e)}};
   if(window.HERO_B64)L.parse(b64buf(window.HERO_B64),'',ok,e=>console.error(e));else L.load('hero.glb',ok,undefined,()=>{})}catch(e){}
  face('smile');requestAnimationFrame(tick);
